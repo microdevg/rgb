@@ -1,0 +1,24 @@
+menu "Configuración de LED RGB"
+
+    config LED_RGB_GPIO_RED
+        int "Número de Pin GPIO para LED Rojo"
+        default 2
+        range 0 39
+        help
+            GPIO asignado para controlar el canal Rojo del LED RGB.
+
+    config LED_RGB_GPIO_GREEN
+        int "Número de Pin GPIO para LED Verde"
+        default 0
+        range 0 39
+        help
+            GPIO asignado para controlar el canal Verde del LED RGB.
+
+    config LED_RGB_GPIO_BLUE
+        int "Número de Pin GPIO para LED Azul"
+        default 4
+        range 0 39
+        help
+            GPIO asignado para controlar el canal Azul del LED RGB.
+
+endmenu
