@@ -8,14 +8,18 @@ Ejecuta el comando:
 ```Bash
 idf.py menuconfig
 ```
-Navega hacia la opción:
+## Configuracion mediante menuconfig:
 
 
--    Component config  --->
-    -    Configuración de LED RGB  ---> Define los pines GPIO según tus conexiones de hardware:
+ Component config  --->
+        Configuración de LED RGB  ---> Define los pines GPIO según tus conexiones de hardware:
 
-- Número de Pin GPIO para LED Rojo (Por defecto: GPIO 2)
-- Número de Pin GPIO para LED Verde (Por defecto: GPIO 0)
-- Número de Pin GPIO para LED Azul (Por defecto: GPIO 4)
+
+
+
+![alt text](./imgs/{7C4A4B4D-0FDB-4FFF-81B9-401AEC68C53A}.png)
+
 
 Presiona S para guardar los cambios y Esc para salir.
+
+#### Importante: modulo no compatible con ESP-IDF v6 O superior.
