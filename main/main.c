@@ -1,26 +1,40 @@
 
 #include <stdio.h>
-
-#include "esp_err.h"
 #include <unistd.h>
 
+#include "esp_err.h"
 #include "led_rgb.h"
+
+
+
+
+
+
+
+
 
 
 void app_main(void)
 {
     led_rgb_init();
+
+    
     while(1){
-        led_rgb_set(RGB_COLOR_RED);
-        sleep(1);
-        led_rgb_set(RGB_COLOR_BLUE);
-        sleep(1);
-         led_rgb_set(RGB_COLOR_GREEN);
-            sleep(1);
+        printf("rojo\n");
+        led_rgb_set_color(RGB_COLOR_RED);
+        sleep(5);
+        printf("verde\n");
+        led_rgb_set_color(RGB_COLOR_GREEN);
+        sleep(5);
+        printf("azul\n");
+        led_rgb_set_color(RGB_COLOR_BLUE);
+        sleep(5);
 
-
-
-
+        for(int i = 0 ; i < 255; i++)
+        {
+           led_rgb_set_rgb(i,i*2,i*5);
+           usleep(100000); 
+        }
 
     }
 }

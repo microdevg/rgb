@@ -23,3 +23,7 @@ idf.py menuconfig
 Presiona S para guardar los cambios y Esc para salir.
 
 #### Importante: modulo no compatible con ESP-IDF v6 O superior.
+
+
+## Se agrego compatibilidad con NEOPIXEL (ws2812 o similar)
+Se debe habilitar en configuraciones. Utiliza un GPIO y hardware RMT.

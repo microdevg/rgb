@@ -1,24 +1,59 @@
 menu "Configuración de LED RGB"
 
-    config LED_RGB_GPIO_RED
-        int "Número de Pin GPIO para LED Rojo"
-        default 2
-        range 0 39
+    config LED_TYPE_NEOPIXEL
+        bool "Habilitar LED NeoPixel (WS2812)"
+        default n
         help
-            GPIO asignado para controlar el canal Rojo del LED RGB.
+          Habilita el uso de un LED direccionable tipo NeoPixel en lugar de
+          los tres pines GPIO individuales para RGB tradicional.
 
-    config LED_RGB_GPIO_GREEN
-        int "Número de Pin GPIO para LED Verde"
-        default 0
-        range 0 39
-        help
-            GPIO asignado para controlar el canal Verde del LED RGB.
+    if !LED_TYPE_NEOPIXEL
 
-    config LED_RGB_GPIO_BLUE
-        int "Número de Pin GPIO para LED Azul"
-        default 4
-        range 0 39
-        help
-            GPIO asignado para controlar el canal Azul del LED RGB.
+        config LED_RGB_GPIO_RED
+            int "Número de Pin GPIO para LED Rojo"
+            default 2
+            range 0 39
+            help
+                GPIO asignado para controlar el canal Rojo del LED RGB.
+
+        config LED_RGB_GPIO_GREEN
+            int "Número de Pin GPIO para LED Verde"
+            default 0
+            range 0 39
+            help
+                GPIO asignado para controlar el canal Verde del LED RGB.
+
+        config LED_RGB_GPIO_BLUE
+            int "Número de Pin GPIO para LED Azul"
+            default 4
+            range 0 39
+            help
+                GPIO asignado para controlar el canal Azul del LED RGB.
+
+    endif # !LED_TYPE_NEOPIXEL
+
+    if LED_TYPE_NEOPIXEL
+
+        config NEOPIXEL_ENABLE
+            int
+            default 1
+            help
+                Indicador numérico de activación de NeoPixel.
+
+        config GPIO_NEOPIXEL
+            int "Número de Pin GPIO para NeoPixel"
+            default 8
+            range 0 39
+            help
+                GPIO asignado para la línea de datos del LED NeoPixel.
+
+        config FREQ_NEOPIXEL
+            int "Frecuencia de datos para NeoPixel (Hz)"
+            default 10000000
+            range  1000000   10000000
+            help
+                Frecuencia de comunicación del NeoPixel (por defecto 800kHz para WS2812B).
+
+    endif # LED_TYPE_NEOPIXEL
 
 endmenu

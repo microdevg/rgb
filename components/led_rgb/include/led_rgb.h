@@ -40,7 +40,10 @@ bool led_rgb_init(void);
  * @param color Color deseado del enum `led_rgb_color_t`.
  * @return true si se pudo aplicar el color, false si el color enviado no es válido.
  */
-bool led_rgb_set(led_rgb_color_t color);
+bool led_rgb_set_color(led_rgb_color_t color);
+
+
+bool led_rgb_set_rgb(uint8_t red, uint8_t green, uint8_t blue);
 
 #ifdef __cplusplus
 }
