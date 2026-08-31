@@ -4,18 +4,20 @@
 
 #include "esp_err.h"
 #include "led_rgb.h"
+#include "mem.h"
 
 
-
-
-
-
-
-
-
+mem_item_desc_t credentials;
 
 void app_main(void)
 {
+    esp_err_t err = ESP_OK;
+
+    err = mem_init();
+    
+    
+
+
     led_rgb_init();
 
     
