@@ -15,6 +15,10 @@ void app_main(void)
 
     err = mem_init();
     
+    if(err != ESP_OK) {
+        printf("Error en memoria\n");
+        //Rutina de error
+    }
     
 
 
@@ -29,14 +33,10 @@ void app_main(void)
         led_rgb_set_color(RGB_COLOR_GREEN);
         sleep(5);
         printf("azul\n");
-        led_rgb_set_color(RGB_COLOR_BLUE);
+        led_rgb_set_color(RGB_COLOR_MAGENTA);
         sleep(5);
 
-        for(int i = 0 ; i < 255; i++)
-        {
-           led_rgb_set_rgb(i,i*2,i*5);
-           usleep(100000); 
-        }
+       
 
     }
 }

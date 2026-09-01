@@ -4,6 +4,10 @@
 #include <stdio.h>
 #include <stdbool.h>
 #include <esp_err.h>
+#include "nvs_flash.h"
+
+
+
 
 typedef enum {
     MEM_ID_WIFI_SSID,
@@ -21,18 +25,12 @@ typedef enum {
     MEM_STORAGE_SD_FILE        // Para archivos o textos grandes
 } mem_storage_t;
 
-typedef enum {
-    MEM_TYPE_BOOL,
-    MEM_TYPE_INT32,
-    MEM_TYPE_STRING,
-    MEM_TYPE_BLOB
-} mem_data_type_t;
 
 typedef struct {
     mem_id_t id;
     const char *key;           // Nombre de clave NVS o ruta de archivo en SD
     mem_storage_t storage;     // Dónde se guarda
-    mem_data_type_t type;      // Tipo de dato
+    nvs_type_t type;      // Tipo de dato
     size_t max_size;           // Tamaño máximo asignado
     bool cache_in_psram;       // Flag para precarga en RAM/PSRAM
 } mem_item_desc_t;
